@@ -698,10 +698,14 @@ mod tests {
         assert_eq!(archive.len(), 3);
         for index in 0..archive.len() {
             let mut file = archive.by_index(index).unwrap();
-            assert!(!file.name().contains('/') && !file.name().contains('\\'));
+            let name = file
+                .name()
+                .expect("archive entry name must decode")
+                .into_owned();
+            assert!(!name.contains('/') && !name.contains('\\'));
             let mut content = String::new();
             file.read_to_string(&mut content).unwrap();
-            assert_eq!(content, file.name());
+            assert_eq!(content, name);
         }
         fs::remove_dir_all(directory).unwrap();
     }
