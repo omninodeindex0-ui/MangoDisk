@@ -3,10 +3,15 @@ allowBuilds:
   # versions recorded in the lockfile may run native installation scripts.
   # A version change remains blocked until it is reviewed explicitly.
   esbuild@0.25.12: true
-  esbuild@0.27.3: true
+  esbuild@0.28.1: false
   vue-demi: false
 # pnpm 11 rejects packages published less than 24 hours ago by default.
 # This reviewed lockfile version was temporarily exempted during its release
 # window; all other dependencies keep the default supply-chain protection.
 minimumReleaseAgeExclude:
   - postcss@8.5.19
+
+overrides:
+  'esbuild@0.27.3': 0.28.1
+  'glob@13': 14.0.6
+  'minimatch@10': 11.0.8
